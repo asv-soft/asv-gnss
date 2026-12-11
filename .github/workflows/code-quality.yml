@@ -21,6 +21,17 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
+      - name: Add GitHub Packages source
+        env:
+          GITHUB_PACKAGES_URL: https://nuget.pkg.github.com/asv-soft/index.json
+          NUGET_USERNAME: ${{ secrets.USER_NAME }}
+          NUGET_AUTH_TOKEN: ${{ secrets.GIHUB_NUGET_AUTH_TOKEN }}
+        run: >-
+          dotnet nuget add source "$GITHUB_PACKAGES_URL"
+          --name github
+          --username "$NUGET_USERNAME"
+          --password "$NUGET_AUTH_TOKEN"
+          --store-password-in-clear-text
       - name: Restore
         run: dotnet restore src/Asv.Gnss.sln
       - name: Build Release
